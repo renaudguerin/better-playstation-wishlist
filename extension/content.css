@@ -1,0 +1,410 @@
+/* Design tokens mirror the sibling Nintendo wishlist extension: flat surfaces, thin borders,
+   small radii and 13px controls. The accent is PlayStation blue instead of Nintendo red. */
+#better-playstation-wishlist,
+.bpw-grid {
+  --bpw-surface: light-dark(#fff, #181d24);
+  --bpw-surface-subtle: light-dark(#f7f8fa, #232a34);
+  --bpw-surface-selected: light-dark(rgba(0, 104, 189, 0.05), rgba(108, 180, 255, 0.12));
+  --bpw-text: light-dark(#20242a, #f0f3f7);
+  --bpw-text-soft: light-dark(#626a75, #bac3cf);
+  --bpw-text-muted: light-dark(#777, #aab3bf);
+  --bpw-border: light-dark(#d8dde5, #46515f);
+  --bpw-border-soft: light-dark(#e0e0e0, #343d49);
+  --bpw-accent: light-dark(#0068bd, #6cb4ff);
+  --bpw-info: light-dark(#1a5fb4, #8ab4f8);
+  --bpw-danger: light-dark(#c30010, #ff8a80);
+  --bpw-focus: light-dark(#7c91ad, #9db4d4);
+  --bpw-danger-fill: #c30010;
+  --bpw-pill-bg: light-dark(rgba(255, 255, 255, 0.94), rgba(24, 29, 36, 0.94));
+  --bpw-badge-bg: light-dark(#e8ebef, #343d49);
+  --bpw-badge-text: light-dark(#292929, #e6ebf1);
+  --bpw-badge-sub-bg: light-dark(#fdf5d8, #352c14);
+  --bpw-badge-sub-border: light-dark(#e5cc75, #6b561c);
+  --bpw-badge-sub-text: light-dark(#5c4300, #f5d36c);
+  --bpw-filter-active-bg: light-dark(#eef5fc, #1a2d42);
+  --bpw-filter-active-text: light-dark(#004f91, #a9d1ff);
+  --bpw-warning: light-dark(#8a3b00, #ffb066);
+  --bpw-cover-bg: light-dark(#e8ebef, #232a34);
+  color-scheme: var(--bpw-color-scheme, light dark);
+}
+
+/* Scope the manual override to the managed wish list. */
+.bpw-theme-host {
+  color-scheme: var(--bpw-color-scheme, light dark);
+  background-color: light-dark(#fff, #181d24);
+  color: light-dark(#20242a, #f0f3f7);
+}
+.bpw-theme-host[data-bpw-theme="light"] { --bpw-color-scheme: light; }
+.bpw-theme-host[data-bpw-theme="dark"] { --bpw-color-scheme: dark; }
+.bpw-theme-host section[data-qa="wishlist-list"] { background-color: transparent; }
+.bpw-theme-host h1,
+.bpw-theme-host h2,
+.bpw-theme-host p { color: inherit; }
+
+/* The confirmation dialog is appended outside the toolbar, so it carries its own fixed dark tokens. */
+.bpw-dialog {
+  --bpw-surface: #2a2f37;
+  --bpw-text: #fff;
+  --bpw-border: #59616d;
+  --bpw-accent: #6cb4ff;
+  --bpw-focus: #9db4d4;
+  --bpw-danger: #ff8a80;
+  --bpw-danger-fill: #c30010;
+}
+
+:is(#better-playstation-wishlist, #better-playstation-wishlist-grid) {
+  /* Keep extension text independent of Library's viewport-dependent root font size. */
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#better-playstation-wishlist.bpw-toolbar {
+  box-sizing: border-box;
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--bpw-border-soft);
+  border-radius: 0;
+  background: var(--bpw-surface);
+  color: var(--bpw-text);
+}
+#better-playstation-wishlist.bpw-toolbar * { box-sizing: border-box; }
+
+#better-playstation-wishlist .bpw-title {
+  margin: 0;
+  color: inherit;
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.bpw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--bpw-border);
+  border-radius: 8px;
+  background: var(--bpw-surface-subtle);
+}
+.bpw-heading { display: grid; gap: 2px; min-width: 0; }
+#better-playstation-wishlist .bpw-support {
+  justify-self: start;
+  color: var(--bpw-text-soft);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-decoration: none;
+}
+#better-playstation-wishlist .bpw-options {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  border: 1px solid var(--bpw-border);
+  border-radius: 6px;
+  background: var(--bpw-surface);
+  color: var(--bpw-text);
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+}
+#better-playstation-wishlist .bpw-options:hover { border-color: var(--bpw-focus); }
+#better-playstation-wishlist .bpw-support:hover,
+#better-playstation-wishlist .bpw-support:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+.bpw-support:focus-visible,
+.bpw-options:focus-visible,
+.bpw-card-title:focus-visible,
+.bpw-cover-link:focus-visible,
+.bpw-more-summary:focus-visible,
+.bpw-reviews:focus-visible,
+.bpw-recovery-link:focus-visible,
+.bpw-dialog-title:focus-visible,
+.bpw-dialog a:focus-visible,
+#better-playstation-wishlist button:focus-visible,
+#better-playstation-wishlist input:focus-visible,
+#better-playstation-wishlist select:focus-visible,
+.bpw-card-select input:focus-visible,
+.bpw-dialog button:focus-visible { outline: 3px solid var(--bpw-focus); outline-offset: 2px; }
+
+.bpw-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.bpw-field { display: grid; min-width: 0; max-width: 100%; flex: 0 1 150px; gap: 3px; }
+.bpw-search { flex: 1 1 200px; max-width: 350px; }
+.bpw-label { color: var(--bpw-text-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; }
+
+.bpw-input,
+.bpw-select,
+#better-playstation-wishlist :is(.bpw-filter-button, .bpw-reset, .bpw-clear-selection, .bpw-remove-selected, .bpw-restore),
+.bpw-dialog button {
+  min-height: 34px;
+  border: 1px solid var(--bpw-border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  background: var(--bpw-surface);
+  color: var(--bpw-text);
+  font: inherit;
+  font-size: 13px;
+}
+#better-playstation-wishlist :is(.bpw-input, .bpw-select, .bpw-filter-button, .bpw-reset, .bpw-clear-selection,
+  .bpw-remove-selected, .bpw-restore) {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.bpw-input,
+.bpw-select { inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
+#better-playstation-wishlist .bpw-input {
+  border: 1px solid var(--bpw-border) !important;
+  padding: 6px 12px !important;
+  background: var(--bpw-surface) !important;
+}
+#better-playstation-wishlist .bpw-input { color: var(--bpw-text) !important; }
+#better-playstation-wishlist .bpw-input::placeholder { color: var(--bpw-text-muted) !important; }
+#better-playstation-wishlist .bpw-input:focus-visible,
+#better-playstation-wishlist .bpw-select:focus-visible {
+  border-color: var(--bpw-accent) !important;
+  outline: 3px solid var(--bpw-focus);
+  outline-offset: 1px;
+}
+
+#better-playstation-wishlist :is(.bpw-reset, .bpw-clear-selection, .bpw-remove-selected, .bpw-restore),
+.bpw-dialog button { cursor: pointer; font-weight: 500; transition: border-color 0.15s, color 0.15s, background 0.15s; }
+#better-playstation-wishlist :is(.bpw-filter-button, .bpw-reset, .bpw-clear-selection, .bpw-remove-selected, .bpw-restore) {
+  box-shadow: none;
+}
+#better-playstation-wishlist :is(.bpw-reset, .bpw-clear-selection):hover:not(:disabled) {
+  border-color: var(--bpw-accent);
+  color: var(--bpw-accent);
+}
+.bpw-controls-help { margin: 8px 0 0; color: var(--bpw-text-soft); font-size: 11.5px; line-height: 1.4; }
+.bpw-management {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--bpw-border-soft);
+}
+.bpw-management-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#better-playstation-wishlist .bpw-remove-selected { border-color: var(--bpw-danger); color: var(--bpw-danger); }
+#better-playstation-wishlist .bpw-remove-selected:hover:not(:disabled) {
+  background: var(--bpw-danger-fill);
+  color: #fff;
+}
+.bpw-dialog-primary { background: var(--bpw-danger-fill) !important; border-color: var(--bpw-danger-fill) !important; color: #fff !important; }
+#better-playstation-wishlist .bpw-restore { margin-block-start: 0.75rem; border-color: var(--bpw-accent); background: var(--bpw-accent); color: light-dark(#fff, #10151b); }
+#better-playstation-wishlist .bpw-filter-button {
+  max-inline-size: 100%;
+  cursor: pointer;
+  font-weight: 600;
+  border-color: var(--bpw-chip-border, var(--bpw-border));
+  color: var(--bpw-filter-text, var(--bpw-chip-text, var(--bpw-text)));
+}
+#better-playstation-wishlist .bpw-filter-button:not(:disabled):hover { border-color: currentColor; }
+#better-playstation-wishlist .bpw-filter-button[aria-pressed="true"] {
+  border-color: var(--bpw-chip-border, var(--bpw-accent));
+  background: var(--bpw-chip-bg, var(--bpw-filter-active-bg));
+  color: var(--bpw-chip-text, var(--bpw-filter-active-text));
+}
+#better-playstation-wishlist .bpw-filter-button:disabled { cursor: default; opacity: 0.65; }
+
+/* Use the same palette for card badges and their corresponding filters. */
+:where(.bpw-badge-platform, .bpw-filter-button[data-bpw-platform]) {
+  --bpw-chip-bg: light-dark(#d9eafb, #263d54);
+  --bpw-chip-border: light-dark(#a6c6e5, #587995);
+  --bpw-chip-text: light-dark(#004f91, #b9d5f3);
+}
+[data-bpw-platform="PS5"] {
+  --bpw-chip-bg: light-dark(#b9ddff, #124f90);
+  --bpw-chip-border: light-dark(#6a9bc9, #6798cc);
+  --bpw-chip-text: light-dark(#003d78, #e0f0ff);
+}
+:is(.bpw-badge-pro, #bpw-pro-enhanced) {
+  --bpw-chip-bg: light-dark(#e2e6ec, #303742);
+  --bpw-chip-border: light-dark(#a3aebb, #647082);
+  --bpw-chip-text: light-dark(#293345, #e6ebf1);
+}
+:is(.bpw-badge-discount, #bpw-sale) {
+  --bpw-chip-bg: var(--bpw-danger-fill);
+  --bpw-chip-border: var(--bpw-danger);
+  --bpw-chip-text: #fff;
+  --bpw-filter-text: var(--bpw-danger);
+}
+#better-playstation-wishlist .bpw-status { margin: 0; color: var(--bpw-text-soft); font: inherit; font-size: 12px; }
+.bpw-mutation-status,
+.bpw-detail-stop-status { margin: 10px 0 0; font-size: 12px; }
+.bpw-status-error,
+.bpw-dialog-status { color: var(--bpw-danger); font-weight: 600; }
+
+.bpw-progress { display: flex; align-items: center; gap: 10px; margin-block-start: 8px; color: var(--bpw-text-soft); font-size: 12px; }
+.bpw-progress-track { flex: 1 1 auto; block-size: 3px; overflow: hidden; border-radius: 2px; background: var(--bpw-border-soft); }
+.bpw-progress-fill { block-size: 100%; inline-size: 0; background: var(--bpw-accent); transition: inline-size 0.3s; }
+
+ul.bpw-native-hidden { display: none !important; }
+.bpw-hidden { display: none !important; }
+
+.bpw-grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(360px, calc((100% - 64px) / 3))), 1fr));
+  column-gap: 32px;
+  row-gap: 0;
+  margin: 0 0 32px;
+  padding: 0 16px;
+  background: var(--bpw-surface);
+  color: var(--bpw-text);
+}
+.bpw-grid * { box-sizing: border-box; }
+
+.bpw-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  column-gap: 16px;
+  align-items: start;
+  min-width: 0;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid var(--bpw-border-soft);
+  background: var(--bpw-surface);
+  color: var(--bpw-text);
+}
+.bpw-card-selected { background: var(--bpw-surface-selected); box-shadow: inset 3px 0 0 var(--bpw-accent); }
+
+.bpw-card-select {
+  position: absolute;
+  z-index: 2;
+  inset: 22px auto auto 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 8px 3px 5px;
+  background: var(--bpw-pill-bg);
+  color: var(--bpw-text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.bpw-card-select input { margin: 0; inline-size: 16px; block-size: 16px; accent-color: var(--bpw-accent); }
+.bpw-card-select input:disabled { cursor: not-allowed; }
+.bpw-cover-link { display: block; aspect-ratio: 1 / 1; inline-size: 100%; overflow: hidden; border-radius: 6px; background: var(--bpw-cover-bg); }
+.bpw-cover { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.bpw-card-body { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+#better-playstation-wishlist-grid .bpw-card-heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+#better-playstation-wishlist-grid .bpw-card-title {
+  display: block;
+  color: var(--bpw-text) !important;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.bpw-card-title:hover,
+.bpw-reviews:hover { text-decoration: underline; text-underline-offset: 2px; }
+.bpw-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.bpw-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  background: var(--bpw-badge-bg);
+  color: var(--bpw-badge-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.bpw-badge-platform,
+.bpw-badge-pro,
+.bpw-badge-discount {
+  background: var(--bpw-chip-bg);
+  border-color: var(--bpw-chip-border);
+  color: var(--bpw-chip-text);
+}
+.bpw-badge-discount { font-weight: 700; }
+.bpw-badge-subscription {
+  background: var(--bpw-badge-sub-bg);
+  border-color: var(--bpw-badge-sub-border);
+  color: var(--bpw-badge-sub-text);
+}
+.bpw-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.bpw-price-base { color: var(--bpw-text-muted); font-size: 13px; }
+.bpw-price-current { color: var(--bpw-text); font-size: 16px; }
+.bpw-price-announced { color: var(--bpw-text-soft); font-size: 13px; font-weight: 600; }
+.bpw-summary-meta { color: var(--bpw-text-soft); font-size: 12px; line-height: 1.4; }
+.bpw-review-line { font-size: 11.5px; line-height: 1.4; }
+.bpw-sale-end { color: var(--bpw-text); font-weight: 600; }
+.bpw-rating { color: var(--bpw-text-soft); font-weight: 600; }
+.bpw-card.bpw-sale-ending-soon .bpw-sale-end { color: var(--bpw-danger); }
+.bpw-more {
+  border: 1px solid var(--bpw-border-soft);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--bpw-surface-subtle);
+  font-size: 12px;
+}
+#better-playstation-wishlist-grid .bpw-more-summary {
+  cursor: pointer;
+  color: var(--bpw-text);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.bpw-more-body {
+  display: grid;
+  gap: 3px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--bpw-border-soft);
+  color: var(--bpw-text-soft);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.bpw-release-date { color: var(--bpw-info); font-weight: 500; }
+.bpw-detail-message { color: var(--bpw-warning); font-weight: 600; }
+#better-playstation-wishlist-grid .bpw-reviews { font-size: inherit; line-height: inherit; color: var(--bpw-accent) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+.bpw-dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: min(44rem, calc(100vh - 2rem));
+  overflow: auto;
+  border: 1px solid #aaa;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  background: #1f1f1f;
+  color: #fff;
+}
+.bpw-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+.bpw-dialog-title { margin: 0 0 0.5rem; font-size: 1.25rem; }
+.bpw-dialog-help { margin: 0 0 1rem; }
+.bpw-manage-list,
+.bpw-recovery-list { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.bpw-manage-item { border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 0.25rem; padding: 0.75rem; }
+.bpw-manage-item a { color: #fff; text-decoration: underline; }
+.bpw-store-label { display: block; margin-block-start: 0.25rem; font-size: 0.75rem; opacity: 0.8; }
+.bpw-recovery-link { color: inherit; text-decoration: underline; }
+.bpw-target-status { font-size: 0.82rem; font-weight: 600; }
+.bpw-dialog-actions { display: flex; justify-content: end; gap: 0.75rem; margin-block-start: 1rem; }
+.bpw-dialog button:disabled,
+#better-playstation-wishlist :is(.bpw-clear-selection, .bpw-remove-selected, .bpw-restore):disabled { cursor: not-allowed; opacity: 0.45; }
+
+@media (max-width: 720px) {
+  #better-playstation-wishlist.bpw-toolbar { padding: 10px 12px; }
+  .bpw-grid { padding: 0 12px; column-gap: 16px; }
+  .bpw-header { gap: 8px; }
+  .bpw-search { max-width: none; flex-basis: 100%; }
+  .bpw-management { flex-direction: column; align-items: stretch; }
+  .bpw-management-actions { justify-content: flex-start; }
+  .bpw-card { grid-template-columns: 96px 1fr; column-gap: 12px; }
+}

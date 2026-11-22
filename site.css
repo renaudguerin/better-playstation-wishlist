@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --background: #151121;
+  --surface: #221a30;
+  --text: #fbf7ff;
+  --muted: #c8bdd6;
+  --border: #443652;
+  --accent: #ffc2e2;
+  font-family: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 22% 0%, #3b254d 0%, transparent 44rem), var(--background);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid #ffe4a7; outline-offset: 4px; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.site-header nav a { padding-block: .35rem; }
+.site-header nav .ko-fi-button {
+  display: inline-grid;
+  min-block-size: 2.5rem;
+  place-items: center;
+  padding-block: 0;
+}
+.site-header [aria-current] { text-decoration: underline; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.brand img { display: block; }
+
+main {
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+h1, h2 { line-height: 1.1; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(2.2rem, 1.5rem + 3.2vw, 4.9rem); letter-spacing: -.045em; }
+h2 { margin-block: 0 .75rem; font-size: 1.2rem; }
+
+.home { max-inline-size: 72rem; }
+.home h1 { max-inline-size: 19ch; }
+.home h1 + p { margin-block: .8rem .25rem; font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem); }
+.home h1 + p strong { font-weight: 600; }
+.home h1 + p + p { margin-block: 0; color: var(--muted); }
+
+.home figure { margin: 1.25rem 0 2.25rem; }
+.home figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: clamp(.6rem, 2vw, 1.15rem);
+  box-shadow: 0 1.1rem 3.6rem #0a0613a6;
+}
+.home figcaption { margin-block-start: .75rem; color: var(--muted); font-size: .875rem; }
+
+.home > .level1 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1rem;
+}
+
+.home > .level1 > * { grid-column: 1 / -1; }
+.home #find-games-faster, .home #catch-the-deals, .home #clear-out-your-list {
+  grid-column: auto;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+.home .level2 p { margin: 0; color: var(--muted); }
+.home #compatibility-and-privacy { margin-block-start: 2.5rem; }
+.home #compatibility-and-privacy p + p { margin-block-start: .7rem; }
+.home a[href="https://ko-fi.com/renaudguerin"] { display: inline-block; margin-block: .45rem; }
+.home img[src="ko-fi-support.avif"] {
+  display: block;
+  inline-size: 13rem;
+  max-inline-size: 100%;
+  aspect-ratio: 672 / 356;
+}
+.home #compatibility-and-privacy > p:last-child {
+  margin-block-start: 1.8rem;
+  font-size: .875rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-block: 1rem 1.75rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .875rem;
+}
+.site-footer p { margin: 0; }
+.policy + .site-footer { max-inline-size: 46rem; }
+
+.policy { max-inline-size: 46rem; overflow-wrap: anywhere; }
+.policy h2 { margin-block-start: 2rem; }
+.policy h1 { font-size: clamp(2.25rem, 1.65rem + 2.25vw, 3.5rem); }
+
+@media (max-width: 47rem) {
+  .home > .level1 { grid-template-columns: minmax(0, 1fr); }
+  .home .level2 { margin-block-end: .75rem; }
+}

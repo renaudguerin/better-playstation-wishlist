@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better Wishlist for PlayStation Store — Options</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="settings.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="options-header-top">
+        <p class="eyebrow">Extension options</p>
+        <a class="ko-fi-button" href="https://ko-fi.com/renaudguerin" target="_blank" rel="noopener noreferrer">
+          <img src="public/ko-fi-button.avif" width="148" height="30" alt="Support me on Ko-fi">
+        </a>
+      </div>
+      <h1>Better Wishlist for PlayStation Store</h1>
+      <p class="lede">Choose which game details to load for your wish list.</p>
+    </header>
+
+    <section aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Settings</h2>
+      <label class="field-row" for="theme">
+        <strong>Theme</strong>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <label class="check-row" for="enrich-game-info">
+        <input id="enrich-game-info" type="checkbox">
+        <span>
+          <strong>Load genres, publishers, and languages</strong>
+          <small>Includes release dates, publishers, genres, and spoken and on-screen languages.</small>
+        </span>
+      </label>
+      <label class="check-row" for="enrich-game-title">
+        <input id="enrich-game-title" type="checkbox">
+        <span>
+          <strong>Load ratings, editions, and PS5 Pro badges</strong>
+          <small>Includes community star ratings, release dates, editions, and PS5 Pro Enhanced badges.</small>
+        </span>
+      </label>
+      <p class="field-help">Saved details can still appear after you turn these settings off.</p>
+      <label class="field-row" for="detail-concurrency">
+        <span>
+          <strong>Concurrent wishlist products</strong>
+          <small>How many wish list items can load details at the same time.</small>
+        </span>
+        <input id="detail-concurrency" type="number" min="1" max="10" step="1" inputmode="numeric" aria-describedby="detail-concurrency-help">
+      </label>
+      <p id="detail-concurrency-help" class="field-help">Choose a number from 1 to 10. Lower it if PlayStation Store limits requests.</p>
+      <details class="diagnostic-details">
+        <summary>Subscription diagnostic (what Sony reports)</summary>
+        <p class="field-help"><strong>Sony reports</strong> (copied from the wishlist page; no extra request is made). Useful when reporting how a subscription tier appears:</p>
+        <p><code id="subscription-debug" class="debug-line">Open your wishlist once to capture it.</code></p>
+        <button id="copy-subscription-debug" class="secondary-button" type="button">Copy</button>
+        <p id="debug-status" class="save-status" role="status" aria-live="polite"></p>
+      </details>
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="cache-heading">
+      <h2 id="cache-heading">Cached product data</h2>
+      <p>Product and sale details are kept locally so the extension can reuse them instead of requesting them again. Purging this cache does not change settings or the safety-stop state.</p>
+      <button id="purge-detail-cache" class="secondary-button" type="button">Purge cached product data</button>
+      <p id="cache-status" class="save-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy</h2>
+      <p>The extension has no analytics, telemetry, or remote code. Your settings stay in your browser.</p>
+      <p>The wishlist page supplies the signed-in session used for first-party PlayStation requests. The extension does not save or send your credentials, cookies, or session tokens to the developer.</p>
+      <p>Automatic detail requests go only to Sony’s PlayStation Store. Clicking the optional “Search reviews” link on a card opens a Google Search tab with that item’s title and platforms. The support buttons open Ko-fi.</p>
+    </section>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>Version <span id="extension-version">unknown</span></p>
+      <p>
+        <a class="ko-fi-button" href="https://ko-fi.com/renaudguerin" target="_blank" rel="noopener noreferrer">
+          <img src="public/ko-fi-support.avif" width="208" height="110" alt="Support me on Ko-fi">
+        </a>
+      </p>
+      <p>Play on Switch too? Try <a href="https://renaudguerin.github.io/better-nintendo-wishlist/" target="_blank" rel="noopener noreferrer">Better Wishlist for Nintendo eShop</a>.</p>
+      <p class="legal">This is an independent project and is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment. PlayStation and PlayStation Store are trademarks of Sony Interactive Entertainment.</p>
+    </section>
+  </main>
+</body>
+</html>

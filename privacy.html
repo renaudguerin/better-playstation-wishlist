@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Better Wishlist for PlayStation Store</title>
+  <link rel="icon" href="extension/icons/icon32.png" sizes="32x32">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="extension/icons/icon48.png" width="40" height="40" alt="">
+      Better Wishlist
+    </a>
+    <nav aria-label="Project">
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="https://github.com/renaudguerin/better-playstation-wishlist/issues">Support</a>
+      <a class="ko-fi-button" href="https://ko-fi.com/renaudguerin">
+        <img src="ko-fi-button.avif" width="148" height="30" alt="Support me on Ko-fi">
+      </a>
+    </nav>
+  </header>
+  <main class="policy">
+<h1>Privacy</h1>
+<p>Better Wishlist for PlayStation Store is a local browser extension
+for the PlayStation Library wishlist. It has no analytics, telemetry,
+advertising, remote executable code, or developer-operated service.</p>
+<p>The extension runs only in regular browsing windows.</p>
+<h2>Data used</h2>
+<p>The extension reads wishlist data and Store links already delivered
+to the signed-in Library page. Confirmed removals and restorations use
+that page's first-party client and session. The extension never stores
+or logs credentials, cookies, tokens, account profiles, or raw
+authenticated responses.</p>
+<p>Cover images load from Sony's PlayStation image host using the URLs
+supplied by the wishlist. Product details load automatically through
+fixed public PlayStation Store operations that send the current product
+or concept ID and Store locale to Sony. These reads explicitly omit
+browser credentials, cookies and the account session. The price
+operation applies to on-sale items. Two default-on options fetch catalog
+and rating/edition information. Options limits concurrent products to
+1–10 (default 5), with sequential operations within each product. There
+is no per-page item limit; a first uncached load can require up to three
+requests per item. Cached and already-attempted operations are
+skipped.</p>
+<p>A Google review search is an optional, user-initiated link whose
+query contains the selected item's title and platforms. No Google
+request occurs until that link is opened. The optional support link
+opens Ko-fi. These destinations have their own privacy policies; no
+wishlist or account payload is sent to the developer.</p>
+<h2>Data stored locally</h2>
+<p>The browser's local extension storage holds:</p>
+<ul>
+<li>detail-loading preferences and the concurrency cap;</li>
+<li>validated public sale, catalog and title records keyed by locale,
+item kind, provider identity and operation, with timestamps and a
+sale-price fingerprint;</li>
+<li>a purge timestamp that prevents old pending results from reviving
+deleted cache data;</li>
+<li>a small subscription diagnostic copied from the page's
+already-loaded state. It contains the membership boolean, allowlisted
+subscription fields, and capture time. Offer filters use the labels on
+wishlist items. The diagnostic causes no additional request.</li>
+</ul>
+<p>Older versions may have left a subscription-plan preference in local
+extension storage. The current build ignores that key.</p>
+<p>Sale records expire after 24 hours and catalog/title records after 30
+days. Expired records are ignored; they may remain stored until the user
+purges the cache. Legacy cache records are read only when valid. Options
+purges product caches, without deleting preferences, the subscription
+diagnostic, or safety-stop state.</p>
+<p>The PlayStation site's local storage holds wishlist-control
+preferences and an authenticated mutation safety stop. Recovery
+identities and reconciliation outcomes are limited to the current tab
+session. Confirmed changes send the exact item IDs to PlayStation. The
+developer receives none of these stored values. Copying the subscription
+diagnostic copies only its displayed line to the clipboard.</p>
+<h2>Limited Use</h2>
+<p>The extension uses wishlist data to display, enrich, and manage your
+wishlist at your direction in accordance with the <a
+href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome
+Web Store User Data Policy</a>, including the Limited Use
+requirements.</p>
+<h2>Safety boundaries</h2>
+<p>Public detail reads stop for the document after 401/403/429, timeout,
+or malformed/non-JSON responses. An unavailable fixed query disables
+that operation and item kind without guessing an alternative.
+Already-dispatched requests may finish. Confirmed authenticated
+mutations retain a separate persistent stop on authentication or
+rate-limit failures. Ambiguous mutations are never automatically
+retried.</p>
+<p>The extension does not crawl catalogs, enumerate IDs, probe rate
+limits, bypass access controls, or change PSN account country,
+residence, billing, tax, entitlement or migration settings. It requests
+only the browser's local <code>storage</code> permission and declares no
+extra host permission or background service.</p>
+<p>This independent project is not affiliated with, endorsed by, or
+sponsored by Sony Interactive Entertainment. PlayStation and PlayStation
+Store are trademarks of Sony Interactive Entertainment.</p>
+<p>For extension support or privacy questions, email Renaud Guérin at <a
+href="mailto:extensions@renaudguerin.net">extensions@renaudguerin.net</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Made with ❤️ in London by <a href="https://renaudguerin.net">Renaud Guérin</a></p>
+
+  </footer>
+</body>
+</html>

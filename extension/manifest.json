@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "137",
+  "name": "Better Wishlist for PlayStation Store",
+  "version": "1.0.0",
+  "description": "Browse responsive wishlist cards, sort sale expiry, and safely manage selected games.",
+  "incognito": "not_allowed",
+  "permissions": ["storage"],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["options.html"],
+      "matches": ["https://library.playstation.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://library.playstation.com/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://library.playstation.com/*"],
+      "css": ["content.css"],
+      "js": ["core.js", "settings.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
