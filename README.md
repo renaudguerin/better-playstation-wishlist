@@ -4,7 +4,7 @@
 
 A free extension for your PlayStation Store wish list, built for Chrome and desktop Firefox.
 
-![A sample wishlist sorted by sale end, with price history open on one game.](wishlist-preview.webp)
+![A PlayStation wish list in dark mode, sorted by rating, with price history open on a game in the second row.](wishlist-preview.webp)
 
 ## Find games faster
 
