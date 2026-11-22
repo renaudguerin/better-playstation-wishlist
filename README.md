@@ -31,6 +31,8 @@ in other countries.
 PlayStation supplies your wishlist and game details. Your settings and cache stay in your
 browser. Google opens only if you choose to search for reviews. [Read the privacy policy](privacy.html).
 
+[View the project on GitHub](https://github.com/renaudguerin/better-playstation-wishlist)
+
 [![Support me on Ko-fi](ko-fi-support.avif)](https://ko-fi.com/renaudguerin)
 
 [Report a bug or suggest an improvement](https://github.com/renaudguerin/better-playstation-wishlist/issues)
