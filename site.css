@@ -136,3 +136,11 @@ h2 { margin-block: 0 .75rem; font-size: 1.2rem; }
   .home > .level1 { grid-template-columns: minmax(0, 1fr); }
   .home .level2 { margin-block-end: .75rem; }
 }
+
+.home a[href^="https://chromewebstore.google.com/"] { display: inline-block; margin-block: .5rem; border-radius: .4rem; }
+.home img[src="chrome-web-store-badge.png"] {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: clamp(2.5rem, 12vw, 3.5rem);
+}

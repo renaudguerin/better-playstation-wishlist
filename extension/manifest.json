@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "minimum_chrome_version": "137",
   "name": "Better Wishlist for PlayStation Store",
-  "version": "1.0.0",
-  "description": "Browse responsive wishlist cards, sort sale expiry, and safely manage selected games.",
+  "version": "1.0.1",
+  "description": "Manage your PlayStation Store wishlist. Find sales ending soon, game details & online reviews. Search, filter, sort and remove items",
   "incognito": "not_allowed",
   "permissions": ["storage"],
   "options_ui": {
