@@ -5,6 +5,7 @@
 A free extension for your PlayStation Store wish list, built for Chrome and desktop Firefox.
 
 [![Available in the Chrome Web Store](chrome-web-store-badge.png)](https://chromewebstore.google.com/detail/better-wishlist-for-plays/cdnpilbkheokpneejkemojbnkkciamin)
+[![Get the add-on for Firefox](firefox-add-on-badge.png)](https://addons.mozilla.org/en-US/firefox/addon/better-wishlist-playstation/)
 
 ![A PlayStation wish list in dark mode, sorted by rating, with price history open on a game in the second row.](wishlist-preview.webp)
 

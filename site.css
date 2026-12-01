@@ -137,8 +137,10 @@ h2 { margin-block: 0 .75rem; font-size: 1.2rem; }
   .home .level2 { margin-block-end: .75rem; }
 }
 
-.home a[href^="https://chromewebstore.google.com/"] { display: inline-block; margin-block: .5rem; border-radius: .4rem; }
-.home img[src="chrome-web-store-badge.png"] {
+/* Store badges share one paragraph and sit side by side, wrapping on narrow screens. */
+.home p:has(> a > img[src$="-badge.png"]) { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.home a:has(> img[src$="-badge.png"]) { display: inline-block; margin-block: .5rem; border-radius: .4rem; }
+.home img[src$="-badge.png"] {
   display: block;
   inline-size: auto;
   max-inline-size: 100%;
