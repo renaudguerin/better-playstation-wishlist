@@ -799,6 +799,16 @@
     button.setAttribute("aria-pressed", String(pressed));
   }
 
+  // GameInfo is preferred over GameTitle. A type alone (COMING_SOON has a null value) still counts.
+  function releaseSourceFor(catalog) {
+    for (const source of [catalog?.gameInfo, catalog?.gameTitle]) {
+      if (source?.releaseDate || source?.releaseDateType) {
+        return { value: source.releaseDate, type: source.releaseDateType };
+      }
+    }
+    return null;
+  }
+
   function badge(text, kind = "") {
     return element("span", { className: `bpw-badge${kind ? ` bpw-badge-${kind}` : ""}` }, text);
   }
@@ -1113,6 +1123,25 @@
           cardData.card.classList.add("bpw-sale-ending-soon");
         }
       }
+      // Unreleased cards carry their release date (or "Coming soon") above the reviews line,
+      // whatever the filter; Details keeps the date only for released items.
+      const releaseSource = releaseSourceFor(catalog);
+      const parsedRelease = releaseSource
+        ? core.parseReleaseDate(releaseSource.value, releaseSource.type, locale)
+        : null;
+      const unreleased = core.isUnreleased({
+        typeKey: item.typeKey, releaseDate: releaseSource?.value, releaseDateType: releaseSource?.type,
+      });
+      // A concept with no catalog data yet may still gain a date, so it waits rather than flash
+      // "Coming soon".
+      const releaseText = !unreleased ? null
+        : parsedRelease?.text ? core.formatMessage(copy.releasesOn, { date: parsedRelease.text })
+          : parsedRelease?.precision === "coming-soon" || gameInfo || gameTitle ? copy.comingSoon
+            : null;
+      const releasePromoted = releaseText !== null;
+      if (releasePromoted) {
+        cardData.summaryMeta.append(element("span", { className: "bpw-release-upcoming" }, releaseText));
+      }
       cardData.reviewLine.querySelector(".bpw-rating")?.remove();
       if (gameTitle?.rating && gameTitle.rating.count > 0) {
         const averageText = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
@@ -1137,15 +1166,7 @@
       if (gameTitle?.editionName) {
         addDetailLine("bpw-edition", core.formatMessage(copy.edition, { edition: gameTitle.editionName }));
       }
-      const releaseSource = gameInfo?.releaseDate
-        ? { value: gameInfo.releaseDate, type: gameInfo.releaseDateType }
-        : gameTitle?.releaseDate
-          ? { value: gameTitle.releaseDate, type: gameTitle.releaseDateType }
-          : null;
-      const parsedRelease = releaseSource
-        ? core.parseReleaseDate(releaseSource.value, releaseSource.type, locale)
-        : null;
-      if (parsedRelease?.text) {
+      if (parsedRelease?.text && !releasePromoted) {
         addDetailLine("bpw-release-date", core.formatMessage(copy.releaseDate, { date: parsedRelease.text }));
       }
       const publisher = gameInfo?.publisherName || gameTitle?.publisherName;
@@ -1398,11 +1419,7 @@
       controlsHelp.classList.toggle(HIDDEN_CLASS, help.length === 0);
       const sortableItems = snapshot.items.map((item) => {
         const catalog = catalogById.get(item.id);
-        const releaseSource = catalog?.gameInfo?.releaseDate
-          ? { value: catalog.gameInfo.releaseDate, type: catalog.gameInfo.releaseDateType }
-          : catalog?.gameTitle?.releaseDate
-            ? { value: catalog.gameTitle.releaseDate, type: catalog.gameTitle.releaseDateType }
-            : null;
+        const releaseSource = releaseSourceFor(catalog);
         return {
           ...item,
           saleDetails: detailsById.get(item.id) || null,

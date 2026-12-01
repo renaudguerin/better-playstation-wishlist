@@ -67,7 +67,7 @@
       genre: "Genre", subscriptionAny: "Any", subscriptionExtra: "PS Plus Extra",
       subscriptionPremium: "PS Plus Premium (incl. Extra)", subscriptionEa: "EA Play",
       subscriptionDiscount: "Member discount", subscriptionNone: "No subscription offer", dlc: "DLC", unreleased: "Unreleased",
-      saleEnds: "Sale ends {date}",
+      saleEnds: "Sale ends {date}", releasesOn: "Releases {date}", comingSoon: "Coming soon",
       productDetailsPartial: "Some details were unavailable ({codes}).",
       productDetailsFailed: "Product details unavailable. No retry was attempted.",
       productDetailsFailedReason: "Product details unavailable ({code}). No retry was attempted.",
@@ -85,7 +85,7 @@
     fr: {
       title: "Liste améliorée", search: "Rechercher", searchPlaceholder: "Rechercher par nom",
       sale: "En promotion", subscription: "Offre d’abonnement", platform: "Plateforme",
-      unreleased: "À paraître", subscriptionAny: "Toutes",
+      unreleased: "À paraître", releasesOn: "Sortie le {date}", comingSoon: "Bientôt disponible", subscriptionAny: "Toutes",
       subscriptionPremium: "PS Plus Premium (Extra inclus)",
       subscriptionDiscount: "Remise membre", subscriptionNone: "Aucune offre d’abonnement",
       type: "Type", sort: "Trier", all: "Tout", original: "Ordre d’origine",
@@ -105,7 +105,7 @@
     de: {
       title: "Bessere Wunschliste", search: "Wunschliste durchsuchen", searchPlaceholder: "Nach Name suchen",
       sale: "Im Angebot", subscription: "Abo-Angebot", platform: "Plattform", type: "Typ",
-      unreleased: "Noch nicht erschienen", subscriptionAny: "Alle",
+      unreleased: "Noch nicht erschienen", releasesOn: "Erscheint {date}", comingSoon: "Demnächst", subscriptionAny: "Alle",
       subscriptionPremium: "PS Plus Premium (inkl. Extra)",
       subscriptionDiscount: "Mitgliederrabatt", subscriptionNone: "Kein Abo-Angebot",
       sort: "Sortieren", all: "Alle", original: "Ursprüngliche Reihenfolge", nameAsc: "Name A–Z",
@@ -123,7 +123,7 @@
     es: {
       title: "Lista mejorada", search: "Buscar en la lista", searchPlaceholder: "Buscar por nombre",
       sale: "En oferta", subscription: "Oferta de suscripción", platform: "Plataforma", type: "Tipo",
-      unreleased: "Sin lanzar", subscriptionAny: "Todas",
+      unreleased: "Sin lanzar", releasesOn: "Lanzamiento: {date}", comingSoon: "Próximamente", subscriptionAny: "Todas",
       subscriptionPremium: "PS Plus Premium (incluye Extra)",
       subscriptionDiscount: "Descuento para miembros", subscriptionNone: "Sin oferta de suscripción",
       sort: "Ordenar", all: "Todo", original: "Orden original", nameAsc: "Nombre A–Z",
@@ -141,7 +141,7 @@
     it: {
       title: "Lista desideri migliorata", search: "Cerca nella lista", searchPlaceholder: "Cerca per nome",
       sale: "In offerta", subscription: "Offerta abbonamento", platform: "Piattaforma", type: "Tipo",
-      unreleased: "In uscita", subscriptionAny: "Tutte",
+      unreleased: "In uscita", releasesOn: "Uscita: {date}", comingSoon: "Prossimamente", subscriptionAny: "Tutte",
       subscriptionPremium: "PS Plus Premium (include Extra)",
       subscriptionDiscount: "Sconto per gli abbonati", subscriptionNone: "Nessuna offerta abbonamento",
       sort: "Ordina", all: "Tutto", original: "Ordine originale", nameAsc: "Nome A–Z",
@@ -159,7 +159,7 @@
     nl: {
       title: "Betere verlanglijst", search: "Verlanglijst doorzoeken", searchPlaceholder: "Zoeken op naam",
       sale: "In de aanbieding", subscription: "Abonnementsaanbieding", platform: "Platform", type: "Type",
-      unreleased: "Nog niet uitgebracht", subscriptionAny: "Alle",
+      unreleased: "Nog niet uitgebracht", releasesOn: "Verschijnt {date}", comingSoon: "Binnenkort", subscriptionAny: "Alle",
       subscriptionPremium: "PS Plus Premium (inclusief Extra)",
       subscriptionDiscount: "Ledenkorting", subscriptionNone: "Geen abonnementsaanbieding",
       sort: "Sorteren", all: "Alles", original: "Oorspronkelijke volgorde", nameAsc: "Naam A–Z",
@@ -404,14 +404,21 @@
     return date;
   }
 
+  // The Store's ReleaseDate.type names the precision Sony commits to. Observed live:
+  // DAY_MONTH_YEAR, COMING_SOON (value null). MONTH_YEAR and YEAR follow the same naming;
+  // DAY and MONTH are accepted as aliases. Any other type with a date shows the year only,
+  // so an unrecognised precision never invents a day or prints a raw timestamp.
+  const RELEASE_PRECISION_TYPES = {
+    DAY_MONTH_YEAR: "DAY", DAY: "DAY", MONTH_YEAR: "MONTH", MONTH: "MONTH", YEAR: "YEAR",
+  };
+
   function parseReleaseDate(value, releaseDateType, locale = "en-GB") {
     const raw = typeof value === "string" ? value.trim() : "";
-    if (!raw) return { precision: null, sortKey: null, text: null };
-    const type = typeof releaseDateType === "string" && releaseDateType.trim()
+    const rawType = typeof releaseDateType === "string" && releaseDateType.trim()
       ? releaseDateType.trim().toUpperCase() : null;
-    if (type !== null && type !== "DAY" && type !== "YEAR" && type !== "MONTH") {
-      return { precision: "unknown", sortKey: null, text: raw };
-    }
+    if (rawType === "COMING_SOON") return { precision: "coming-soon", sortKey: null, text: null };
+    if (!raw) return { precision: null, sortKey: null, text: null };
+    const type = rawType === null ? null : RELEASE_PRECISION_TYPES[rawType] || "YEAR";
 
     const dayMatch = raw.match(
       /^(\d{4})-(\d{2})-(\d{2})(?:$|T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?$)/
@@ -484,11 +491,12 @@
     return result * direction;
   }
 
-  // Unreleased means announced with no product yet, or a release date after today. Partial dates
-  // compare at their own precision; a missing or unknown date counts as released.
+  // Unreleased means announced with no product yet, marked coming soon, or a release date after
+  // today. Partial dates compare at their own precision; a missing or unknown date counts as released.
   function isUnreleased(item, now = Date.now()) {
     if (item.typeKey === "__concept") return true;
     const parsed = parseReleaseDate(item.releaseDate, item.releaseDateType);
+    if (parsed.precision === "coming-soon") return true;
     if (parsed.precision === "day") return parsed.sortKey > now;
     if (parsed.precision !== "year" && parsed.precision !== "month") return false;
     const match = String(item.releaseDate).trim().match(/^(\d{4})(?:-(\d{2}))?/);

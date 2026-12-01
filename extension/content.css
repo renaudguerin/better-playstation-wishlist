@@ -11,7 +11,7 @@
   --bpw-border: light-dark(#d8dde5, #46515f);
   --bpw-border-soft: light-dark(#e0e0e0, #343d49);
   --bpw-accent: light-dark(#0068bd, #6cb4ff);
-  --bpw-info: light-dark(#1a5fb4, #8ab4f8);
+  --bpw-success: light-dark(#1a7f37, #6fdc8c);
   --bpw-danger: light-dark(#c30010, #ff8a80);
   --bpw-focus: light-dark(#7c91ad, #9db4d4);
   --bpw-danger-fill: #c30010;
@@ -341,9 +341,10 @@ ul.bpw-native-hidden { display: none !important; }
 .bpw-price-base { color: var(--bpw-text-muted); font-size: 13px; }
 .bpw-price-current { color: var(--bpw-text); font-size: 16px; }
 .bpw-price-announced { color: var(--bpw-text-soft); font-size: 13px; font-weight: 600; }
-.bpw-summary-meta { color: var(--bpw-text-soft); font-size: 12px; line-height: 1.4; }
+.bpw-summary-meta { display: grid; gap: 2px; color: var(--bpw-text-soft); font-size: 12px; line-height: 1.4; }
 .bpw-review-line { font-size: 11.5px; line-height: 1.4; }
 .bpw-sale-end { color: var(--bpw-text); font-weight: 600; }
+.bpw-release-upcoming { color: var(--bpw-success); font-weight: 700; }
 .bpw-rating { color: var(--bpw-text-soft); font-weight: 600; }
 .bpw-card.bpw-sale-ending-soon .bpw-sale-end { color: var(--bpw-danger); }
 .bpw-more {
@@ -370,7 +371,6 @@ ul.bpw-native-hidden { display: none !important; }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.bpw-release-date { color: var(--bpw-info); font-weight: 500; }
 .bpw-detail-message { color: var(--bpw-warning); font-weight: 600; }
 #better-playstation-wishlist-grid .bpw-reviews { font-size: inherit; line-height: inherit; color: var(--bpw-accent) !important; font-weight: 600; text-decoration: none; white-space: nowrap; }
 
